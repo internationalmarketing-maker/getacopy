@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2026 Wellness Toolkit — Planner + Camino Challenge</title>
+  <meta name="description" content="Get the 2026 Wellness Planner + a ready-to-launch Camino de Santiago Milestone Challenge (800 km) to drive participation and consistency." />
+  <style>
+    :root{
+      --bg:#0f141b;
+      --panel:#151c25;
+      --panel-2:#111822;
+      --text:#e9eef6;
+      --muted:#a7b3c7;
+      --border:rgba(255,255,255,.12);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --accent:#ff6d05;
+      --accent-2:#ff4d6d;
+      --success:#44d19b;
+      --radius:18px;
+      --max:1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% -10%, rgba(255,109,5,.12), transparent 60%),
+        radial-gradient(900px 700px at 90% 10%, rgba(255,77,109,.12), transparent 55%),
+        radial-gradient(900px 700px at 40% 90%, rgba(68,209,155,.10), transparent 55%),
+        linear-gradient(180deg, #0b1017 0%, #0f141b 60%, #0b1017 100%);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(15,20,27,.72);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:650;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .logo{
+      width:30px;height:30px;border-radius:10px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 55%),
+        linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 25px rgba(255,109,5,.18);
+      border:1px solid rgba(255,255,255,.18);
+    }
+    nav{
+      display:flex; gap:18px; align-items:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+    nav a{opacity:.9}
+    nav a:hover{opacity:1; color:var(--text)}
+    .lang-toggle{
+      display:flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .lang-toggle button{
+      appearance:none; border:0; background:transparent; color:inherit;
+      padding:6px 10px; border-radius:999px; cursor:pointer;
+      transition: background .15s ease, color .15s ease;
+      font-weight:600;
+    }
+    .lang-toggle button[aria-pressed="true"]{
+      background: rgba(255,255,255,.10);
+      color:var(--text);
+    }
+
+    .hero{
+      padding:68px 0 34px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .eyebrow{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:7px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:13px;
+      width:fit-content;
+    }
+    .eyebrow .dot{
+      width:8px;height:8px;border-radius:999px;background:var(--accent);
+      box-shadow: 0 0 0 5px rgba(255,109,5,.12);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px;
+      line-height:1.1;
+      letter-spacing:-.5px;
+    }
+    .subhead{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.55;
+      max-width:60ch;
+      margin:0 0 16px;
+    }
+    .micro{
+      color:rgba(233,238,246,.78);
+      font-size:14px;
+      margin:0 0 18px;
+    }
+    .cta-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:10px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border .12s ease, opacity .12s ease;
+      user-select:none;
+      letter-spacing:.2px;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:#0b1017;
+      box-shadow: 0 18px 40px rgba(255,109,5,.14);
+    }
+    .btn-primary:hover{opacity:.95}
+    .btn-secondary{
+      background: rgba(255,255,255,.05);
+      border-color: var(--border);
+      color:var(--text);
+    }
+    .btn-secondary:hover{background: rgba(255,255,255,.08)}
+    .btn-link{
+      background:transparent;
+      border:0;
+      color:var(--muted);
+      padding:12px 8px;
+    }
+    .btn-link:hover{color:var(--text)}
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(500px 200px at 10% 0%, rgba(255,109,5,.16), transparent 60%),
+                  radial-gradient(500px 300px at 90% 40%, rgba(255,77,109,.14), transparent 60%);
+      pointer-events:none;
+    }
+    .hero-card > *{position:relative}
+    .mock{
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      overflow:hidden;
+    }
+    .mock-top{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .mock-body{
+      padding:14px;
+      display:grid;
+      gap:10px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color:rgba(233,238,246,.85);
+      font-size:13px;
+      width:fit-content;
+    }
+    .pill .i{width:8px;height:8px;border-radius:999px;background:var(--success)}
+    .mini-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .mini{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.14);
+      border-radius:14px;
+      padding:12px;
+    }
+    .mini .k{color:var(--muted); font-size:12px}
+    .mini .v{font-weight:750; margin-top:6px}
+    .hero-support{
+      margin-top:12px;
+      color:rgba(233,238,246,.70);
+      font-size:12px;
+    }
+
+    /* Sections */
+    section{padding:48px 0}
+    .section-title{
+      font-size:30px;
+      margin:0 0 10px;
+      letter-spacing:-.3px;
+    }
+    .section-sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      max-width:70ch;
+      line-height:1.6;
+      font-size:15px;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      align-items:start;
+    }
+    .card{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.24);
+    }
+    .checklist{
+      list-style:none;
+      padding:0; margin:14px 0 0;
+      display:grid; gap:10px;
+    }
+    .checklist li{
+      display:flex; gap:10px; align-items:flex-start;
+      color:rgba(233,238,246,.92);
+      line-height:1.45;
+    }
+    .check{
+      width:18px; height:18px; border-radius:6px;
+      background: rgba(68,209,155,.16);
+      border:1px solid rgba(68,209,155,.35);
+      display:grid; place-items:center;
+      flex:0 0 18px;
+      margin-top:2px;
+    }
+    .check svg{width:12px;height:12px; fill: var(--success)}
+    .form{
+      display:grid; gap:10px;
+      margin-top:10px;
+    }
+    label{font-size:12px; color:var(--muted)}
+    input, select{
+      width:100%;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 12px;
+      padding:12px 12px;
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, select:focus{border-color: rgba(255,109,5,.55); box-shadow: 0 0 0 4px rgba(255,109,5,.12)}
+    .form-row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .form-actions{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      margin-top:4px;
+    }
+    .fineprint{
+      color:rgba(233,238,246,.65);
+      font-size:12px;
+      line-height:1.45;
+    }
+    .toast{
+      display:none;
+      margin-top:10px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(68,209,155,.35);
+      background: rgba(68,209,155,.10);
+      color:rgba(233,238,246,.92);
+      font-size:13px;
+    }
+    .toast.show{display:block}
+
+    .icon-list{
+      display:grid; gap:12px;
+      margin-top:16px;
+    }
+    .icon-item{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+    }
+    .icon{
+      width:36px;height:36px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      display:grid; place-items:center;
+      flex:0 0 36px;
+    }
+    .icon svg{width:18px;height:18px; fill: rgba(233,238,246,.88)}
+    .icon-item .t{font-weight:700; margin:0}
+    .icon-item .d{margin:4px 0 0; color:var(--muted); font-size:14px; line-height:1.45}
+
+    .spotlight{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border-top:1px solid rgba(255,255,255,.06);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color:rgba(233,238,246,.88);
+      font-size:13px;
+      margin:10px 10px 0 0;
+    }
+    .badge .b{
+      width:10px;height:10px;border-radius:999px;background:var(--accent);
+      box-shadow: 0 0 0 5px rgba(255,109,5,.10);
+    }
+
+    .milestones{
+      display:grid; gap:10px;
+      margin-top:14px;
+    }
+    .accordion{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      background: rgba(0,0,0,.16);
+      overflow:hidden;
+    }
+    .acc-btn{
+      width:100%;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding:14px 14px;
+      background: transparent;
+      border:0;
+      color:var(--text);
+      cursor:pointer;
+      text-align:left;
+      font-weight:750;
+      letter-spacing:.1px;
+    }
+    .acc-btn span.small{display:block; font-weight:600; color:var(--muted); font-size:12px; margin-top:4px}
+    .chev{
+      width:18px;height:18px; opacity:.85;
+      transition: transform .15s ease;
+      flex:0 0 18px;
+    }
+    .acc-panel{
+      display:none;
+      padding:0 14px 14px;
+      color:rgba(233,238,246,.90);
+      line-height:1.55;
+      font-size:14px;
+    }
+    .accordion.open .acc-panel{display:block}
+    .accordion.open .chev{transform: rotate(180deg)}
+
+    .trust{
+      display:flex; gap:12px; flex-wrap:wrap;
+      align-items:center;
+      margin-top:12px;
+      color:rgba(233,238,246,.70);
+      font-size:12px;
+    }
+    .chip{
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+
+    .final-cta{
+      padding:56px 0 70px;
+    }
+    .cta-box{
+      border-radius: 26px;
+      padding:24px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(900px 400px at 20% 0%, rgba(255,109,5,.14), transparent 60%),
+        radial-gradient(700px 380px at 95% 30%, rgba(255,77,109,.12), transparent 60%),
+        rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+    .cta-box h2{
+      margin:0 0 6px;
+      font-size:28px;
+      letter-spacing:-.2px;
+    }
+    .cta-box p{margin:0; color:var(--muted); max-width:70ch; line-height:1.6}
+    footer{
+      padding:26px 0;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:rgba(233,238,246,.60);
+      font-size:12px;
+    }
+    .footer-row{
+      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr; }
+      .split{grid-template-columns:1fr;}
+      h1{font-size:36px}
+    }
+    @media (max-width: 520px){
+      h1{font-size:32px}
+      .form-row{grid-template-columns:1fr}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <span data-i18n="brand">Vantage Fit</span>
+        </div>
+
+        <nav aria-label="Primary">
+          <a href="#toolkit" data-i18n="nav_toolkit">Toolkit</a>
+          <a href="#camino" data-i18n="nav_camino">Camino Challenge</a>
+          <a href="#milestones" data-i18n="nav_milestones">Milestones</a>
+          <a href="#get" data-i18n="nav_get">Get it</a>
+        </nav>
+
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <span aria-hidden="true">🌐</span>
+          <button type="button" id="btnEN" aria-pressed="true">EN</button>
+          <button type="button" id="btnES" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="eyebrow">2026 Wellness Toolkit</span>
+            </div>
+
+            <h1 data-i18n="h1">Plan Your 2026 Wellness Journey — and Walk the Camino Together</h1>
+
+            <p class="subhead" data-i18n="subhead">
+              Get the 2026 Wellness Planner + a ready-to-launch Camino de Santiago Milestone Challenge (800 km)
+              to drive participation, consistency, and team energy across the year.
+            </p>
+
+            <p class="micro" data-i18n="micro">
+              Built for HR & People Teams • Easy to run • Fully customizable
+            </p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#get" data-i18n="cta_primary">Get the Planner + Camino Challenge</a>
+              <a class="btn btn-secondary" href="#milestones" data-i18n="cta_secondary">See the Camino milestones</a>
+              <button class="btn btn-link" type="button" id="scrollHow" data-i18n="cta_link">What’s inside?</button>
+            </div>
+
+            <div class="hero-support" data-i18n="hero_support">
+              Instant access • HR-ready templates • Works great with Vantage Fit challenges
+            </div>
+          </div>
+
+          <!-- Right hero mock -->
+          <aside class="hero-card" aria-label="Toolkit preview">
+            <div class="mock">
+              <div class="mock-top">
+                <span data-i18n="mock_title">Toolkit Preview</span>
+                <span data-i18n="mock_tag">2026 Edition</span>
+              </div>
+              <div class="mock-body">
+                <div class="pill"><span class="i" aria-hidden="true"></span><span data-i18n="mock_pill">Planner + Camino Challenge Bundle</span></div>
+                <div class="mini-grid">
+                  <div class="mini">
+                    <div class="k" data-i18n="mock_k1">Planner</div>
+                    <div class="v" data-i18n="mock_v1">12 monthly themes</div>
+                  </div>
+                  <div class="mini">
+                    <div class="k" data-i18n="mock_k2">Challenge</div>
+                    <div class="v" data-i18n="mock_v2">800 km milestones</div>
+                  </div>
+                </div>
+                <div class="mini">
+                  <div class="k" data-i18n="mock_k3">Built for</div>
+                  <div class="v" data-i18n="mock_v3">HR & People Teams</div>
+                </div>
+                <div class="mini">
+                  <div class="k" data-i18n="mock_k4">Best for</div>
+                  <div class="v" data-i18n="mock_v4">Consistency + Participation</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolkit section -->
+    <section id="toolkit">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2 class="section-title" data-i18n="s2_title">Wellness Initiatives Made Simple</h2>
+            <p class="section-sub" data-i18n="s2_sub">
+              Everything you need to plan, launch, and sustain engagement—without starting from scratch.
+            </p>
+
+            <ul class="checklist">
+              <li>
+                <span class="check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4z"/></svg>
+                </span>
+                <span data-i18n="s2_b1">Ready-to-use 2026 wellness planner (monthly themes + activity ideas)</span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4z"/></svg>
+                </span>
+                <span data-i18n="s2_b2">Camino Milestone Challenge (800 km) with milestone-ready logic</span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4z"/></svg>
+                </span>
+                <span data-i18n="s2_b3">Pre-built templates to improve consistency and measurable participation</span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4z"/></svg>
+                </span>
+                <span data-i18n="s2_b4">Fully customizable for your culture, locations, and wellness goals</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Lead form -->
+          <div class="card" id="get">
+            <h3 style="margin:0 0 6px; font-size:18px; letter-spacing:-.2px" data-i18n="form_title">Get the 2026 Toolkit</h3>
+            <p class="section-sub" style="margin:0 0 12px" data-i18n="form_sub">Share your details to download instantly.</p>
+
+            <form class="form" id="leadForm" novalidate>
+              <div class="form-row">
+                <div>
+                  <label for="name" data-i18n="form_name">Full name</label>
+                  <input id="name" name="name" type="text" placeholder="Alex Taylor" required />
+                </div>
+                <div>
+                  <label for="company" data-i18n="form_company">Company</label>
+                  <input id="company" name="company" type="text" placeholder="Acme Inc." required />
+                </div>
+              </div>
+
+              <div>
+                <label for="email" data-i18n="form_email">Work email</label>
+                <input id="email" name="email" type="email" placeholder="alex@company.com" required />
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label for="role" data-i18n="form_role">Role</label>
+                  <select id="role" name="role" required>
+                    <option value="" selected disabled data-i18n="form_role_placeholder">Select</option>
+                    <option value="hr" data-i18n="form_role_hr">HR / People Ops</option>
+                    <option value="wellness" data-i18n="form_role_wellness">Wellness / Benefits</option>
+                    <option value="lead" data-i18n="form_role_lead">Team Lead / Manager</option>
+                    <option value="other" data-i18n="form_role_other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="region" data-i18n="form_region">Region</label>
+                  <select id="region" name="region" required>
+                    <option value="" selected disabled data-i18n="form_region_placeholder">Select</option>
+                    <option value="spain" data-i18n="form_region_spain">Spain</option>
+                    <option value="latam" data-i18n="form_region_latam">LATAM</option>
+                    <option value="global" data-i18n="form_region_global">Global</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" data-i18n="form_cta">Download the Toolkit</button>
+                <span class="fineprint" data-i18n="form_fineprint">Free • Instant access • No heavy setup required</span>
+              </div>
+
+              <div class="toast" id="toast" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ultimate tool section -->
+    <section>
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="s3_title">The Ultimate 2026 Wellness Planning Toolkit</h2>
+        <p class="section-sub" data-i18n="s3_sub">
+          Here’s how this bundle helps you run a full-year wellness program with less effort.
+        </p>
+
+        <div class="icon-list">
+          <div class="icon-item">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 9.7 8 10 4.6-.3 8-5 8-10V6l-8-4zm0 18c-3.3-.4-6-4-6-8V7.2L12 4l6 3.2V12c0 4-2.7 7.6-6 8z"/></svg>
+            </div>
+            <div>
+              <p class="t" data-i18n="s3_i1_t">Pre-designed initiatives for every month</p>
+              <p class="d" data-i18n="s3_i1_d">Start fast with monthly themes and ready activity ideas.</p>
+            </div>
+          </div>
+
+          <div class="icon-item">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 4h10v2H7V4zm-2 4h14v2H5V8zm2 4h10v2H7v-2zm-2 4h14v2H5v-2z"/></svg>
+            </div>
+            <div>
+              <p class="t" data-i18n="s3_i2_t">Customizable for teams and locations</p>
+              <p class="d" data-i18n="s3_i2_d">Adapt your rollout by department, site, or goals.</p>
+            </div>
+          </div>
+
+          <div class="icon-item">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3zm1 1h2v7h-7V9h5V4z"/></svg>
+            </div>
+            <div>
+              <p class="t" data-i18n="s3_i3_t">Boost consistency with visible progress</p>
+              <p class="d" data-i18n="s3_i3_d">Milestones and rewards help keep momentum week after week.</p>
+            </div>
+          </div>
+
+          <div class="icon-item">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21c4.4 0 8-3.6 8-8 0-3.9-2.8-7.2-6.5-7.9C12.8 3.4 11 2 9 2 6.2 2 4 4.2 4 7c0 .3 0 .6.1.9C2.9 9.2 2 11 2 13c0 4.4 3.6 8 8 8h2zm-2-2c-3.3 0-6-2.7-6-6 0-1.7.7-3.2 1.9-4.3l1-.8-.3-1.2C6.3 4.7 7.5 4 9 4c1.2 0 2.2.7 2.7 1.7l.5 1.1 1.2.1C16.1 7.1 18 9.8 18 13c0 3.3-2.7 6-6 6h-2z"/></svg>
+            </div>
+            <div>
+              <p class="t" data-i18n="s3_i4_t">Balance physical, mental, and social well-being</p>
+              <p class="d" data-i18n="s3_i4_d">Support holistic wellness with practical, HR-friendly planning.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust" aria-label="Trust badges">
+          <span class="chip" data-i18n="trust_1">Powered by Vantage Circle</span>
+          <span class="chip" data-i18n="trust_2">ISO-ready processes</span>
+          <span class="chip" data-i18n="trust_3">GDPR-friendly</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Camino spotlight -->
+    <section class="spotlight" id="camino">
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="s4_title">The Camino Milestone Challenge (800 km)</h2>
+        <p class="section-sub" data-i18n="s4_sub">
+          Inspired by the Camino de Santiago pilgrimage, this challenge turns wellness into a shared journey—employees
+          progress through milestones, unlock badges, and build momentum together.
+        </p>
+
+        <div>
+          <span class="badge"><span class="b" aria-hidden="true"></span><span data-i18n="s4_h1">800 km journey broken into HR-friendly milestones</span></span>
+          <span class="badge"><span class="b" aria-hidden="true"></span><span data-i18n="s4_h2">Badge-ready structure: start → sustain → finish</span></span>
+          <span class="badge"><span class="b" aria-hidden="true"></span><span data-i18n="s4_h3">Works for steps, distance, active minutes, or mixed rules</span></span>
+          <span class="badge"><span class="b" aria-hidden="true"></span><span data-i18n="s4_h4">Perfect for Spain + global teams</span></span>
+        </div>
+
+        <div class="cta-row" style="margin-top:16px">
+          <a class="btn btn-secondary" href="#milestones" data-i18n="s4_cta">See the Camino milestones</a>
+          <a class="btn btn-primary" href="#get" data-i18n="s4_cta2">Get the Toolkit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milestones -->
+    <section id="milestones">
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="s5_title">Camino Milestones (Sample Structure)</h2>
+        <p class="section-sub" data-i18n="s5_sub">
+          Use these milestone stages to keep teams motivated and celebrating progress.
+          Full milestone map + badge text included in the download.
+        </p>
+
+        <div class="milestones">
+          <div class="accordion open">
+            <button class="acc-btn" type="button">
+              <div>
+                <span data-i18n="m1_t">Km 0–50: The First Step</span>
+                <span class="small" data-i18n="m1_s">Starting is harder than continuing.</span>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="acc-panel" data-i18n="m1_p">
+              Kick off with a simple, inclusive goal so everyone can begin together. Celebrate early effort to build momentum.
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="acc-btn" type="button">
+              <div>
+                <span data-i18n="m2_t">Km 50–200: Find Your Rhythm</span>
+                <span class="small" data-i18n="m2_s">Small habits, repeated, become culture.</span>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="acc-panel" data-i18n="m2_p">
+              Reinforce routine: weekly nudges, mini-rewards, and team shout-outs that keep participation steady.
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="acc-btn" type="button">
+              <div>
+                <span data-i18n="m3_t">Km 200–400: The Commitment Zone</span>
+                <span class="small" data-i18n="m3_s">Consistency beats intensity.</span>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="acc-panel" data-i18n="m3_p">
+              Add social energy: buddy goals, team challenges, and recognition moments to prevent drop-off.
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="acc-btn" type="button">
+              <div>
+                <span data-i18n="m4_t">Km 400–650: The Long Walk</span>
+                <span class="small" data-i18n="m4_s">Show progress. Keep it visible.</span>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="acc-panel" data-i18n="m4_p">
+              Make progress feel real: milestone shout-outs, team dashboards, and mid-way celebrations.
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="acc-btn" type="button">
+              <div>
+                <span data-i18n="m5_t">Km 650–800: The Arrival</span>
+                <span class="small" data-i18n="m5_s">Finish proud — together.</span>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="acc-panel" data-i18n="m5_p">
+              Close with recognition: certificates, wall-of-fame posts, and a final celebration that reinforces belonging.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2 data-i18n="final_title">Ready to Build Your 2026 Wellness Strategy?</h2>
+            <p data-i18n="final_sub">Download the Planner + Camino Challenge and launch a campaign your employees will actually stick with.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#get" data-i18n="final_cta">Get the 2026 Toolkit</a>
+            <a class="btn btn-secondary" href="#top" data-i18n="final_cta2">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div>© <span id="year"></span> <span data-i18n="footer_1">Vantage Circle. All rights reserved.</span></div>
+        <div><a href="#" style="color:inherit; opacity:.85" data-i18n="footer_2">Terms</a> • <a href="#" style="color:inherit; opacity:.85" data-i18n="footer_3">Privacy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Simple enhancements: year, scroll button, accordion, mock form submit, i18n toggle ---
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("scrollHow").addEventListener("click", () => {
+      document.querySelector("#toolkit").scrollIntoView({behavior:"smooth"});
+    });
+
+    // Accordion
+    document.querySelectorAll(".accordion .acc-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const acc = btn.closest(".accordion");
+        acc.classList.toggle("open");
+      });
+    });
+
+    // Mock form submit (replace with your real endpoint)
+    const form = document.getElementById("leadForm");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg, ok=true){
+      toast.textContent = msg;
+      toast.style.borderColor = ok ? "rgba(68,209,155,.35)" : "rgba(255,77,109,.35)";
+      toast.style.background = ok ? "rgba(68,209,155,.10)" : "rgba(255,77,109,.10)";
+      toast.classList.add("show");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      toast.classList.remove("show");
+
+      const data = new FormData(form);
+      const name = (data.get("name")||"").toString().trim();
+      const company = (data.get("company")||"").toString().trim();
+      const email = (data.get("email")||"").toString().trim();
+      const role = (data.get("role")||"").toString().trim();
+      const region = (data.get("region")||"").toString().trim();
+
+      // Basic validation
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!name || !company || !emailOk || !role || !region){
+        showToast(currentLang === "es"
+          ? "Por favor, completa todos los campos con un email válido."
+          : "Please complete all fields with a valid email.", false);
+        return;
+      }
+
+      // Simulate success. Replace this with fetch() to your CRM/form handler.
+      // fetch("/api/lead", { method:"POST", body: JSON.stringify(Object.fromEntries(data)), headers:{ "Content-Type":"application/json" } })
+      //   .then(...)
+      showToast(currentLang === "es"
+        ? "¡Listo! Revisa tu correo para descargar el kit."
+        : "All set! Check your inbox to download the toolkit.");
+      form.reset();
+    });
+
+    // --- i18n ---
+    const dict = {
+      en: {
+        brand: "Vantage Fit",
+        nav_toolkit: "Toolkit",
+        nav_camino: "Camino Challenge",
+        nav_milestones: "Milestones",
+        nav_get: "Get it",
+
+        eyebrow: "2026 Wellness Toolkit",
+        h1: "Plan Your 2026 Wellness Journey — and Walk the Camino Together",
+        subhead: "Get the 2026 Wellness Planner + a ready-to-launch Camino de Santiago Milestone Challenge (800 km) to drive participation, consistency, and team energy across the year.",
+        micro: "Built for HR & People Teams • Easy to run • Fully customizable",
+        cta_primary: "Get the Planner + Camino Challenge",
+        cta_secondary: "See the Camino milestones",
+        cta_link: "What’s inside?",
+        hero_support: "Instant access • HR-ready templates • Works great with Vantage Fit challenges",
+        mock_title: "Toolkit Preview",
+        mock_tag: "2026 Edition",
+        mock_pill: "Planner + Camino Challenge Bundle",
+        mock_k1: "Planner",
+        mock_v1: "12 monthly themes",
+        mock_k2: "Challenge",
+        mock_v2: "800 km milestones",
+        mock_k3: "Built for",
+        mock_v3: "HR & People Teams",
+        mock_k4: "Best for",
+        mock_v4: "Consistency + Participation",
+
+        s2_title: "Wellness Initiatives Made Simple",
+        s2_sub: "Everything you need to plan, launch, and sustain engagement—without starting from scratch.",
+        s2_b1: "Ready-to-use 2026 wellness planner (monthly themes + activity ideas)",
+        s2_b2: "Camino Milestone Challenge (800 km) with milestone-ready logic",
+        s2_b3: "Pre-built templates to improve consistency and measurable participation",
+        s2_b4: "Fully customizable for your culture, locations, and wellness goals",
+
+        form_title: "Get the 2026 Toolkit",
+        form_sub: "Share your details to download instantly.",
+        form_name: "Full name",
+        form_company: "Company",
+        form_email: "Work email",
+        form_role: "Role",
+        form_role_placeholder: "Select",
+        form_role_hr: "HR / People Ops",
+        form_role_wellness: "Wellness / Benefits",
+        form_role_lead: "Team Lead / Manager",
+        form_role_other: "Other",
+        form_region: "Region",
+        form_region_placeholder: "Select",
+        form_region_spain: "Spain",
+        form_region_latam: "LATAM",
+        form_region_global: "Global",
+        form_cta: "Download the Toolkit",
+        form_fineprint: "Free • Instant access • No heavy setup required",
+
+        s3_title: "The Ultimate 2026 Wellness Planning Toolkit",
+        s3_sub: "Here’s how this bundle helps you run a full-year wellness program with less effort.",
+        s3_i1_t: "Pre-designed initiatives for every month",
+        s3_i1_d: "Start fast with monthly themes and ready activity ideas.",
+        s3_i2_t: "Customizable for teams and locations",
+        s3_i2_d: "Adapt your rollout by department, site, or goals.",
+        s3_i3_t: "Boost consistency with visible progress",
+        s3_i3_d: "Milestones and rewards help keep momentum week after week.",
+        s3_i4_t: "Balance physical, mental, and social well-being",
+        s3_i4_d: "Support holistic wellness with practical, HR-friendly planning.",
+
+        trust_1: "Powered by Vantage Circle",
+        trust_2: "ISO-ready processes",
+        trust_3: "GDPR-friendly",
+
+        s4_title: "The Camino Milestone Challenge (800 km)",
+        s4_sub: "Inspired by the Camino de Santiago pilgrimage, this challenge turns wellness into a shared journey—employees progress through milestones, unlock badges, and build momentum together.",
+        s4_h1: "800 km journey broken into HR-friendly milestones",
+        s4_h2: "Badge-ready structure: start → sustain → finish",
+        s4_h3: "Works for steps, distance, active minutes, or mixed rules",
+        s4_h4: "Perfect for Spain + global teams",
+        s4_cta: "See the Camino milestones",
+        s4_cta2: "Get the Toolkit",
+
+        s5_title: "Camino Milestones (Sample Structure)",
+        s5_sub: "Use these milestone stages to keep teams motivated and celebrating progress. Full milestone map + badge text included in the download.",
+        m1_t: "Km 0–50: The First Step",
+        m1_s: "Starting is harder than continuing.",
+        m1_p: "Kick off with a simple, inclusive goal so everyone can begin together. Celebrate early effort to build momentum.",
+        m2_t: "Km 50–200: Find Your Rhythm",
+        m2_s: "Small habits, repeated, become culture.",
+        m2_p: "Reinforce routine: weekly nudges, mini-rewards, and team shout-outs that keep participation steady.",
+        m3_t: "Km 200–400: The Commitment Zone",
+        m3_s: "Consistency beats intensity.",
+        m3_p: "Add social energy: buddy goals, team challenges, and recognition moments to prevent drop-off.",
+        m4_t: "Km 400–650: The Long Walk",
+        m4_s: "Show progress. Keep it visible.",
+        m4_p: "Make progress feel real: milestone shout-outs, team dashboards, and mid-way celebrations.",
+        m5_t: "Km 650–800: The Arrival",
+        m5_s: "Finish proud — together.",
+        m5_p: "Close with recognition: certificates, wall-of-fame posts, and a final celebration that reinforces belonging.",
+
+        final_title: "Ready to Build Your 2026 Wellness Strategy?",
+        final_sub: "Download the Planner + Camino Challenge and launch a campaign your employees will actually stick with.",
+        final_cta: "Get the 2026 Toolkit",
+        final_cta2: "Back to top",
+
+        footer_1: "Vantage Circle. All rights reserved.",
+        footer_2: "Terms",
+        footer_3: "Privacy"
+      },
+
+      es: {
+        brand: "Vantage Fit",
+        nav_toolkit: "Kit",
+        nav_camino: "Reto Camino",
+        nav_milestones: "Hitos",
+        nav_get: "Descargar",
+
+        eyebrow: "Kit de Bienestar 2026",
+        h1: "Planifica tu bienestar en 2026 — y recorre el Camino en equipo",
+        subhead: "Descarga el Wellness Planner 2026 + el Reto de Hitos del Camino de Santiago (800 km) listo para lanzar y aumentar participación, constancia y energía de equipo durante todo el año.",
+        micro: "Para equipos de RR. HH. y People • Fácil de implementar • 100% personalizable",
+        cta_primary: "Descargar Planner + Reto del Camino",
+        cta_secondary: "Ver los hitos del Camino",
+        cta_link: "¿Qué incluye?",
+        hero_support: "Acceso instantáneo • Plantillas listas para RR. HH. • Ideal para retos en Vantage Fit",
+        mock_title: "Vista previa del kit",
+        mock_tag: "Edición 2026",
+        mock_pill: "Planner + Reto del Camino",
+        mock_k1: "Planner",
+        mock_v1: "12 temas mensuales",
+        mock_k2: "Reto",
+        mock_v2: "Hitos de 800 km",
+        mock_k3: "Pensado para",
+        mock_v3: "RR. HH. y People",
+        mock_k4: "Ideal para",
+        mock_v4: "Constancia + Participación",
+
+        s2_title: "Iniciativas de bienestar, sin complicaciones",
+        s2_sub: "Todo lo que necesitas para planificar, lanzar y mantener el engagement sin empezar desde cero.",
+        s2_b1: "Wellness Planner 2026 listo para usar (temas mensuales + ideas de actividades)",
+        s2_b2: "Reto del Camino (800 km) con estructura de hitos y progreso",
+        s2_b3: "Plantillas para impulsar constancia y participación medible",
+        s2_b4: "Totalmente personalizable para tu cultura, sedes y objetivos",
+
+        form_title: "Consigue el Kit 2026",
+        form_sub: "Comparte tus datos para descargar al instante.",
+        form_name: "Nombre completo",
+        form_company: "Empresa",
+        form_email: "Email corporativo",
+        form_role: "Rol",
+        form_role_placeholder: "Selecciona",
+        form_role_hr: "RR. HH. / People Ops",
+        form_role_wellness: "Bienestar / Beneficios",
+        form_role_lead: "Líder / Manager",
+        form_role_other: "Otro",
+        form_region: "Región",
+        form_region_placeholder: "Selecciona",
+        form_region_spain: "España",
+        form_region_latam: "LATAM",
+        form_region_global: "Global",
+        form_cta: "Descargar el kit",
+        form_fineprint: "Gratis • Acceso instantáneo • Sin configuración pesada",
+
+        s3_title: "La herramienta definitiva para planificar 2026",
+        s3_sub: "Así te ayuda este kit a ejecutar un programa anual con menos esfuerzo.",
+        s3_i1_t: "Iniciativas prediseñadas para cada mes",
+        s3_i1_d: "Empieza rápido con temas mensuales e ideas listas.",
+        s3_i2_t: "Personalizable por equipos y sedes",
+        s3_i2_d: "Adapta el lanzamiento por área, ubicación u objetivos.",
+        s3_i3_t: "Más constancia con progreso visible",
+        s3_i3_d: "Hitos y recompensas mantienen el impulso semana a semana.",
+        s3_i4_t: "Equilibrio físico, mental y social",
+        s3_i4_d: "Bienestar integral con planificación práctica para RR. HH.",
+
+        trust_1: "Powered by Vantage Circle",
+        trust_2: "Procesos ISO",
+        trust_3: "GDPR-friendly",
+
+        s4_title: "Reto de Hitos del Camino de Santiago (800 km)",
+        s4_sub: "Inspirado en la peregrinación del Camino de Santiago, este reto convierte el bienestar en un viaje compartido: el equipo avanza por hitos, desbloquea logros y mantiene el impulso.",
+        s4_h1: "800 km divididos en hitos fáciles de comunicar",
+        s4_h2: "Estructura lista: empezar → sostener → cerrar",
+        s4_h3: "Funciona con pasos, distancia, minutos activos o reglas mixtas",
+        s4_h4: "Perfecto para España + equipos globales",
+        s4_cta: "Ver los hitos",
+        s4_cta2: "Descargar el kit",
+
+        s5_title: "Hitos del Camino (ejemplo)",
+        s5_sub: "Usa estos hitos para mantener motivación y celebrar progreso. Mapa completo + textos de insignias incluidos en la descarga.",
+        m1_t: "Km 0–50: El primer paso",
+        m1_s: "Empezar cuesta más que continuar.",
+        m1_p: "Arranca con un objetivo simple e inclusivo. Reconoce el esfuerzo inicial para crear impulso.",
+        m2_t: "Km 50–200: Encuentra tu ritmo",
+        m2_s: "Hábitos pequeños construyen cultura.",
+        m2_p: "Refuerza la rutina con recordatorios semanales, mini-recompensas y reconocimientos.",
+        m3_t: "Km 200–400: Zona compromiso",
+        m3_s: "Constancia > intensidad.",
+        m3_p: "Añade energía social: metas en pareja, retos por equipos y momentos de reconocimiento.",
+        m4_t: "Km 400–650: La caminata larga",
+        m4_s: "Haz visible el progreso.",
+        m4_p: "Celebra hitos, usa tableros y marca momentos clave para sostener participación.",
+        m5_t: "Km 650–800: La llegada",
+        m5_s: "Termina con orgullo — en equipo.",
+        m5_p: "Cierra con reconocimiento: certificados, muro de logros y una celebración final.",
+
+        final_title: "¿Lista/o para construir tu estrategia de bienestar 2026?",
+        final_sub: "Descarga el Planner + el Reto del Camino y lanza una campaña que tu equipo realmente mantendrá.",
+        final_cta: "Descargar el Kit 2026",
+        final_cta2: "Volver arriba",
+
+        footer_1: "Vantage Circle. Todos los derechos reservados.",
+        footer_2: "Términos",
+        footer_3: "Privacidad"
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyI18n(lang){
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if(dict[lang] && dict[lang][key]) el.textContent = dict[lang][key];
+      });
+
+      // Update toggle button states
+      document.getElementById("btnEN").setAttribute("aria-pressed", lang === "en");
+      document.getElementById("btnES").setAttribute("aria-pressed", lang === "es");
+    }
+
+    document.getElementById("btnEN").addEventListener("click", () => applyI18n("en"));
+    document.getElementById("btnES").addEventListener("click", () => applyI18n("es"));
+
+    // default language
+    applyI18n("en");
+  </script>
+</body>
+</html>
